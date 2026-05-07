@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUMIÈRE — Maison de Luxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --noir:#0c0a08;
+  --blanc:#faf8f5;
+  --or:#b8964a;
+  --or-light:#d4b06a;
+  --or-pale:#f0e6cc;
+  --gris:#6b6560;
+  --gris-light:#e8e4de;
+  --shadow:0 20px 60px rgba(12,10,8,.15);
+  --shadow-deep:0 40px 100px rgba(12,10,8,.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--blanc);color:var(--noir);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--or);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--or);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .18s ease;opacity:.6}
+.cursor-ring.hover{transform:translate(-50%,-50%) scale(1.8);opacity:.3}
+
+/* PAGES SYSTEM */
+.page{display:none;min-height:100vh;animation:pageIn .5s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 4rem;
+  transition:background .4s,padding .3s,backdrop-filter .4s;
+}
+nav.scrolled{background:rgba(250,248,245,.94);backdrop-filter:blur(20px);border-bottom:1px solid rgba(184,150,74,.15);padding:1.1rem 4rem}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:300;letter-spacing:.2em;
+  color:var(--blanc);text-decoration:none;transition:color .3s;
+}
+nav.scrolled .nav-logo{color:var(--noir)}
+.nav-logo span{color:var(--or)}
+.nav-center{display:flex;gap:3rem;list-style:none}
+.nav-center a{
+  font-size:.72rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(250,248,245,.75);text-decoration:none;transition:color .25s;position:relative;
+}
+.nav-center a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--or);transform:scaleX(0);transition:transform .25s}
+.nav-center a:hover::after,.nav-center a.active-link::after{transform:scaleX(1)}
+.nav-center a:hover,.nav-center a.active-link{color:var(--or-light)}
+nav.scrolled .nav-center a{color:var(--gris)}
+nav.scrolled .nav-center a:hover{color:var(--or)}
+.nav-right{display:flex;align-items:center;gap:1.4rem}
+.nav-btn{background:none;border:none;cursor:none;font-size:.95rem;color:rgba(250,248,245,.8);transition:color .25s;padding:.3rem;position:relative}
+nav.scrolled .nav-btn{color:var(--gris)}
+.nav-btn:hover{color:var(--or)}
+.cart-count{
+  position:absolute;top:-5px;right:-5px;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--or);color:#fff;
+  font-size:.55rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.4rem}
+.hamburger span{display:block;width:22px;height:1px;background:var(--blanc);transition:.3s}
+nav.scrolled .hamburger span{background:var(--noir)}
+
+/* ═══════════════════════════════
+   HOME PAGE
+═══════════════════════════════ */
+.hero{
+  position:relative;height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+.hero-left{
+  position:relative;overflow:hidden;
+  background:#e905b8;
+}
+.hero-left img{width:100%;height:100%;object-fit:cover;opacity:.75;transform:scale(1.04);transition:transform 8s ease;filter:brightness(.85)}
+.hero-left:hover img{transform:scale(1)}
+.hero-left-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(12,10,8,.4) 0%,transparent 100%);
+}
+.hero-right{
+  position:relative;overflow:hidden;
+  background:#8c4d0e;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem 5rem 3rem;
+}
+.hero-right img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;
+  filter:grayscale(.5);
+}
+.hero-content{position:relative;z-index:2}
+.hero-eyebrow{
+  font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--or);margin-bottom:2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--or)}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,5vw,5rem);font-weight:300;
+  line-height:1.05;color:var(--blanc);
+  margin-bottom:2rem;
+}
+.hero-h1 em{font-style:italic;color:var(--or-light)}
+.hero-sub{
+  font-size:.88rem;font-weight:200;letter-spacing:.06em;
+  color:rgba(250,248,245,.55);
+  line-height:1.9;max-width:340px;margin-bottom:3rem;
+}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:var(--or);color:var(--blanc);
+  padding:1rem 2.4rem;font-size:.72rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  border:none;cursor:none;transition:all .3s;
+}
+.btn-gold:hover{background:var(--or-light);gap:1.4rem}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:transparent;color:var(--blanc);
+  padding:.95rem 2.2rem;font-size:.72rem;font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  border:1px solid rgba(250,248,245,.3);cursor:none;transition:all .3s;
+  margin-left:1rem;
+}
+.btn-ghost:hover{border-color:var(--or);color:var(--or);gap:1.4rem}
+.hero-scroll{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.8rem;
+  color:rgba(250,248,245,.4);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--or),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* HOME MARQUEE */
+.marquee-bar{
+  background:var(--noir);padding:1rem 0;overflow:hidden;
+  border-top:1px solid rgba(184,150,74,.2);
+  border-bottom:1px solid rgba(184,150,74,.2);
+}
+.marquee-track{display:flex;animation:marquee 20s linear infinite;white-space:nowrap}
+.marquee-track span{
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gris);padding:0 2.5rem;
+}
+.marquee-track span.dot{color:var(--or);padding:0 .5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HOME COLLECTIONS */
+.home-collections{padding:7rem 4rem;background:var(--blanc)}
+.section-label{
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--or);margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--or)}
+.section-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;
+  line-height:1.1;color:var(--noir);margin-bottom:4rem;
+}
+.section-h2 em{font-style:italic;color:var(--gris)}
+.coll-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.5rem;align-items:start}
+.coll-card{position:relative;overflow:hidden;cursor:none}
+.coll-card:first-child{grid-row:span 2}
+.coll-img{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;
+}
+.coll-card:first-child .coll-img{aspect-ratio:auto;height:100%}
+.coll-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.coll-card:hover .coll-img img{transform:scale(1.06)}
+.coll-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(12,10,8,.75) 0%,transparent 50%);
+  transition:opacity .4s;
+}
+.coll-info{position:absolute;bottom:0;left:0;right:0;padding:2rem}
+.coll-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;color:var(--blanc);margin-bottom:.3rem;
+}
+.coll-count{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,245,.6)}
+.coll-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--or);margin-top:.8rem;
+  opacity:0;transform:translateY(8px);transition:all .4s;
+}
+.coll-card:hover .coll-btn{opacity:1;transform:translateY(0)}
+
+/* HOME FEATURED */
+.home-featured{padding:0 4rem 7rem;background:var(--blanc)}
+.feat-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.feat-card{cursor:none}
+.feat-img{position:relative;overflow:hidden;aspect-ratio:3/4;background:#f0ebe3;margin-bottom:1.2rem}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.feat-card:hover .feat-img img{transform:scale(1.07)}
+.feat-actions{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(12,10,8,.28);opacity:0;transition:opacity .35s;
+}
+.feat-card:hover .feat-actions{opacity:1}
+.feat-action-btn{
+  background:var(--blanc);padding:.75rem 1.5rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  border:none;cursor:none;transition:background .2s,color .2s;
+  display:flex;align-items:center;gap:.5rem;
+}
+.feat-action-btn:hover{background:var(--or);color:var(--blanc)}
+.feat-badge{
+  position:absolute;top:1rem;left:1rem;
+  padding:.3rem .9rem;font-size:.6rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+}
+.badge-new{background:var(--noir);color:var(--or)}
+.badge-sale{background:var(--or);color:var(--blanc)}
+.feat-wish{
+  position:absolute;top:1rem;right:1rem;
+  width:34px;height:34px;background:var(--blanc);border:none;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:background .2s;
+  opacity:0;transform:translateX(8px);transition:all .3s;
+}
+.feat-card:hover .feat-wish{opacity:1;transform:translateX(0)}
+.feat-wish:hover{background:var(--or-pale)}
+.feat-category{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:.4rem}
+.feat-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--noir);margin-bottom:.6rem;line-height:1.3}
+.feat-price{display:flex;align-items:baseline;gap:.6rem}
+.price-main{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--noir)}
+.price-old-s{font-size:.82rem;color:var(--gris);text-decoration:line-through}
+.feat-stars{display:flex;gap:2px;margin-bottom:.5rem}
+.star-g{color:var(--or);font-size:.75rem}
+.star-e{color:var(--gris-light);font-size:.75rem}
+
+/* HOME BANNER */
+.home-banner{
+  position:relative;height:70vh;overflow:hidden;
+  display:flex;align-items:center;
+}
+.home-banner img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:brightness(.55);
+}
+.banner-content{
+  position:relative;z-index:2;padding:0 4rem;max-width:700px;
+}
+.banner-eyebrow{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--or);margin-bottom:1.5rem}
+.banner-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;
+  line-height:1.1;color:var(--blanc);margin-bottom:1.5rem;
+}
+.banner-h2 em{font-style:italic;color:var(--or-light)}
+.banner-sub{color:rgba(250,248,245,.65);font-size:.88rem;font-weight:200;margin-bottom:2.5rem;line-height:1.8}
+
+/* HOME STORY */
+.home-story{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:70vh;
+}
+.story-img{position:relative;overflow:hidden}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-content{
+  background:var(--noir);color:var(--blanc);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 5rem;
+}
+.story-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;
+  line-height:1.15;margin-bottom:1.5rem;
+}
+.story-h2 em{font-style:italic;color:var(--or-light)}
+.story-text{color:rgba(250,248,245,.6);font-size:.88rem;font-weight:200;line-height:2;margin-bottom:2.5rem}
+.story-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-top:2.5rem;border-top:1px solid rgba(184,150,74,.25)}
+.story-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--or);display:block}
+.story-stat-label{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,248,245,.45);margin-top:.3rem}
+
+/* HOME TESTIMONIALS */
+.home-testi{padding:7rem 4rem;background:var(--blanc);text-align:center}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+.testi-card{
+  padding:2.5rem;border:1px solid var(--gris-light);
+  position:relative;
+}
+.testi-card::before{
+  content:'"';font-family:'Cormorant Garamond',serif;
+  font-size:5rem;font-weight:300;color:var(--or-pale);
+  position:absolute;top:.5rem;left:1.5rem;line-height:1;
+}
+.testi-text{font-size:.9rem;font-weight:300;line-height:1.9;color:var(--gris);margin-bottom:1.5rem;font-style:italic}
+.testi-author{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--noir)}
+.testi-stars{display:flex;gap:2px;justify-content:center;margin-bottom:.6rem}
+
+/* HOME INSTAGRAM */
+.home-insta{padding:0 4rem 7rem;background:var(--blanc)}
+.insta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:3rem}
+.insta-item{
+  position:relative;overflow:hidden;aspect-ratio:1;cursor:none;
+}
+.insta-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,filter .5s}
+.insta-item:hover img{transform:scale(1.08);filter:brightness(.7)}
+.insta-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .4s;font-size:1.2rem;color:var(--blanc);
+}
+.insta-item:hover .insta-overlay{opacity:1}
+
+/* ═══════════════════════════════
+   SHOP PAGE
+═══════════════════════════════ */
+.shop-hero{
+  position:relative;height:55vh;
+  display:flex;align-items:flex-end;padding:4rem;
+  overflow:hidden;background:var(--noir);
+}
+.shop-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:brightness(.7)}
+.shop-hero-content{position:relative;z-index:2}
+.shop-hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,5vw,5rem);font-weight:300;
+  color:var(--blanc);line-height:1.05;margin-bottom:.5rem;
+}
+.shop-hero h1 em{font-style:italic;color:var(--or-light)}
+.breadcrumb{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,248,245,.5)}
+.breadcrumb span{color:var(--or)}
+
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:60vh}
+
+/* Sidebar */
+.shop-sidebar{
+  padding:3rem 2.5rem;
+  border-right:1px solid var(--gris-light);
+  background:var(--blanc);
+}
+.sidebar-section{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid var(--gris-light)}
+.sidebar-section:last-child{border-bottom:none}
+.sidebar-title{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--noir);margin-bottom:1.2rem;font-weight:500}
+.sidebar-cats{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.sidebar-cats li a{
+  font-size:.82rem;color:var(--gris);text-decoration:none;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.35rem 0;transition:color .2s;cursor:none;
+}
+.sidebar-cats li a:hover,.sidebar-cats li a.active{color:var(--or)}
+.sidebar-cats .count{font-size:.7rem;color:var(--gris-light)}
+.price-slider{margin-top:.8rem}
+.price-range{display:flex;justify-content:space-between;font-size:.78rem;color:var(--gris);margin-bottom:.8rem}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:var(--gris-light);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--or);cursor:none}
+.color-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.color-dot{width:22px;height:22px;border-radius:50%;cursor:none;border:2px solid transparent;transition:border-color .2s;position:relative}
+.color-dot.active,.color-dot:hover{border-color:var(--or)}
+.size-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.size-btn{
+  padding:.35rem .9rem;border:1px solid var(--gris-light);
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  cursor:none;background:none;color:var(--gris);transition:all .2s;
+}
+.size-btn:hover,.size-btn.active{border-color:var(--or);color:var(--or);background:var(--or-pale)}
+
+/* Shop main */
+.shop-main{padding:3rem}
+.shop-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2.5rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--gris-light);
+}
+.shop-count{font-size:.78rem;color:var(--gris);letter-spacing:.08em}
+.shop-sort select{
+  font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:.1em;
+  border:1px solid var(--gris-light);background:var(--blanc);
+  padding:.5rem 1rem;color:var(--noir);outline:none;cursor:none;
+}
+.shop-grid-products{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+
+/* Product card (shop) */
+.prod-card{cursor:none;group:true}
+.prod-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4;background:#f0ebe3;margin-bottom:1rem}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.06)}
+.prod-overlay{
+  position:absolute;inset:0;background:rgba(12,10,8,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+  opacity:0;transition:opacity .35s;
+}
+.prod-card:hover .prod-overlay{opacity:1}
+.prod-overlay-btn{
+  background:var(--blanc);padding:.7rem 2rem;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  border:none;cursor:none;width:180px;text-align:center;
+  transition:background .2s,color .2s;
+}
+.prod-overlay-btn:hover{background:var(--or);color:var(--blanc)}
+.prod-badge-s{
+  position:absolute;top:1rem;left:1rem;
+  padding:.28rem .8rem;font-size:.58rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+}
+.prod-wish-s{
+  position:absolute;top:1rem;right:1rem;
+  width:32px;height:32px;background:var(--blanc);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;border:none;cursor:none;
+  opacity:0;transform:translateY(-6px);transition:all .3s;
+}
+.prod-card:hover .prod-wish-s{opacity:1;transform:translateY(0)}
+.prod-wish-s:hover{background:var(--or-pale)}
+.prod-info-cat{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:.35rem}
+.prod-info-name{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:400;color:var(--noir);line-height:1.3;margin-bottom:.5rem}
+.prod-info-price{display:flex;align-items:baseline;gap:.5rem}
+.prod-info-stars{display:flex;gap:2px;margin-bottom:.4rem}
+
+/* ═══════════════════════════════
+   PRODUCT DETAIL PAGE
+═══════════════════════════════ */
+.detail-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 80px);padding-top:80px;
+}
+.detail-gallery{position:relative;background:#f5f0ea;overflow:hidden}
+.detail-main-img{width:100%;height:100%;object-fit:cover;min-height:650px}
+.detail-thumbs{
+  position:absolute;left:1.5rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:.7rem;
+}
+.thumb{
+  width:62px;height:80px;overflow:hidden;cursor:none;
+  border:2px solid transparent;transition:border-color .2s;
+}
+.thumb.active,.thumb:hover{border-color:var(--or)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.detail-info{
+  padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;
+  background:var(--blanc);
+}
+.detail-cat{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--or);margin-bottom:.8rem}
+.detail-h1{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;line-height:1.1;color:var(--noir);margin-bottom:.8rem}
+.detail-rating{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem}
+.detail-reviews{font-size:.75rem;color:var(--gris)}
+.detail-price-row{display:flex;align-items:baseline;gap:1rem;margin-bottom:.5rem}
+.detail-price{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--noir)}
+.detail-price-old{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gris);text-decoration:line-through}
+.detail-savings{font-size:.72rem;color:#8b5e3c;letter-spacing:.1em;margin-bottom:1.8rem}
+.detail-desc{font-size:.87rem;font-weight:200;color:var(--gris);line-height:2;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid var(--gris-light)}
+.detail-option-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--noir);margin-bottom:.8rem;font-weight:500}
+.detail-colors{display:flex;gap:.8rem;margin-bottom:1.8rem}
+.detail-sizes{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.detail-size-btn{
+  min-width:42px;height:42px;padding:0 .8rem;
+  border:1px solid var(--gris-light);background:none;
+  font-size:.78rem;letter-spacing:.08em;cursor:none;transition:all .2s;
+}
+.detail-size-btn:hover,.detail-size-btn.active{border-color:var(--noir);background:var(--noir);color:var(--blanc)}
+.detail-qty{display:flex;align-items:center;gap:0;border:1px solid var(--gris-light);width:fit-content;margin-bottom:2rem}
+.qty-btn{width:44px;height:44px;background:none;border:none;cursor:none;font-size:1.1rem;transition:background .2s}
+.qty-btn:hover{background:var(--or-pale)}
+.qty-val{width:44px;text-align:center;font-size:.9rem;font-weight:400;border:none;outline:none;background:none}
+.detail-cta{display:flex;gap:1rem;margin-bottom:2.5rem}
+.btn-add-cart{
+  flex:1;background:var(--noir);color:var(--blanc);
+  border:none;padding:1.1rem;font-family:'Jost',sans-serif;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;cursor:none;
+  transition:background .3s;
+}
+.btn-add-cart:hover{background:var(--or)}
+.btn-wish-d{
+  width:52px;height:52px;border:1px solid var(--gris-light);background:none;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  cursor:none;transition:all .2s;
+}
+.btn-wish-d:hover{border-color:var(--or);background:var(--or-pale)}
+.detail-features{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem}
+.detail-features li{font-size:.8rem;font-weight:200;color:var(--gris);display:flex;align-items:center;gap:.8rem}
+.detail-features li::before{content:'✦';color:var(--or);font-size:.55rem}
+.detail-shipping{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  padding:1.5rem;background:var(--or-pale);margin-top:1rem;
+}
+.ship-item{text-align:center}
+.ship-icon{font-size:1.3rem;display:block;margin-bottom:.3rem}
+.ship-text{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--noir)}
+
+/* ═══════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════ */
+.about-hero{
+  height:80vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.about-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.about-hero-content{position:relative;z-index:2;max-width:700px;padding:0 2rem}
+.about-hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6vw,6rem);font-weight:300;
+  color:var(--blanc);line-height:1.05;margin-bottom:1.5rem;
+}
+.about-hero h1 em{font-style:italic;color:var(--or-light)}
+.about-hero p{font-size:1rem;font-weight:200;color:rgba(250,248,245,.7);line-height:1.9}
+.about-story{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:8rem 4rem;gap:6rem;
+}
+.about-story-text .section-h2{margin-bottom:1.5rem}
+.about-p{font-size:.9rem;font-weight:200;color:var(--gris);line-height:2;margin-bottom:1.5rem}
+.about-story-img{position:relative}
+.about-story-img img{width:100%;object-fit:cover;height:550px}
+.about-story-img-badge{
+  position:absolute;bottom:-2rem;left:-2rem;
+  background:var(--or);color:var(--blanc);padding:2rem;
+  width:160px;height:160px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.about-badge-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300}
+.about-badge-text{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;margin-top:.3rem}
+.about-values{
+  background:var(--noir);color:var(--blanc);
+  padding:7rem 4rem;text-align:center;
+}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;margin-top:4rem}
+.value-card{padding:2.5rem 1.5rem}
+.value-icon{font-size:2.5rem;display:block;margin-bottom:1.5rem}
+.value-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--or-light);margin-bottom:.8rem}
+.value-text{font-size:.82rem;font-weight:200;color:rgba(250,248,245,.55);line-height:1.8}
+.about-team{padding:7rem 4rem;background:var(--blanc);text-align:center}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+.team-card .team-img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.3);transition:filter .4s}
+.team-card:hover .team-img{filter:grayscale(0)}
+.team-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin:.9rem 0 .2rem}
+.team-role{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+
+/* ═══════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════ */
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 80px);padding-top:80px;
+}
+.contact-left{
+  background:var(--noir);color:var(--blanc);
+  padding:6rem 4rem;display:flex;flex-direction:column;justify-content:center;
+}
+.contact-left h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:300;line-height:1.1;margin-bottom:1.5rem}
+.contact-left h1 em{font-style:italic;color:var(--or-light)}
+.contact-left p{font-size:.87rem;font-weight:200;color:rgba(250,248,245,.6);line-height:2;margin-bottom:3rem}
+.contact-info-items{display:flex;flex-direction:column;gap:1.8rem}
+.contact-info-item{display:flex;gap:1.2rem;align-items:flex-start}
+.contact-icon{
+  width:44px;height:44px;border:1px solid rgba(184,150,74,.4);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  flex-shrink:0;
+}
+.contact-info-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:.3rem}
+.contact-info-value{font-size:.87rem;font-weight:200;color:rgba(250,248,245,.8)}
+.contact-right{padding:6rem 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--blanc)}
+.contact-form{display:flex;flex-direction:column;gap:1.4rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--noir);font-weight:500}
+.form-group input,.form-group select,.form-group textarea{
+  font-family:'Jost',sans-serif;font-size:.85rem;font-weight:300;
+  border:1px solid var(--gris-light);background:var(--blanc);
+  padding:.9rem 1.1rem;color:var(--noir);outline:none;transition:border-color .2s;
+  resize:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--or)}
+.form-group textarea{height:130px}
+
+/* ═══════════════════════════════
+   FOOTER
+═══════════════════════════════ */
+footer{
+  background:var(--noir);color:rgba(250,248,245,.6);
+  padding:5rem 4rem 2.5rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;margin-bottom:4rem;
+  padding-bottom:3.5rem;border-bottom:1px solid rgba(184,150,74,.15);
+}
+.footer-brand-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;letter-spacing:.2em;
+  color:var(--blanc);text-decoration:none;display:block;margin-bottom:1.2rem;
+}
+.footer-brand-logo span{color:var(--or)}
+.footer-brand p{font-size:.82rem;font-weight:200;line-height:1.9;max-width:280px;margin-bottom:1.8rem}
+.footer-socials{display:flex;gap:.8rem}
+.f-social{
+  width:36px;height:36px;border:1px solid rgba(184,150,74,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;transition:all .25s;text-decoration:none;color:rgba(250,248,245,.6);cursor:none;
+}
+.f-social:hover{border-color:var(--or);color:var(--or)}
+.footer-col h5{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--blanc);margin-bottom:1.4rem;font-weight:500}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col a{font-size:.8rem;font-weight:200;color:rgba(250,248,245,.5);text-decoration:none;transition:color .2s;cursor:none;letter-spacing:.05em}
+.footer-col a:hover{color:var(--or)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  font-size:.72rem;letter-spacing:.08em;
+}
+.footer-payments{display:flex;gap:.5rem;align-items:center}
+.pay-badge{
+  padding:.25rem .7rem;border:1px solid rgba(184,150,74,.2);
+  font-size:.6rem;color:rgba(250,248,245,.4);letter-spacing:.1em;
+}
+
+/* CART MODAL */
+.cart-modal{
+  position:fixed;top:0;right:0;bottom:0;width:420px;
+  background:var(--blanc);z-index:600;
+  transform:translateX(100%);transition:transform .45s cubic-bezier(.25,.46,.45,.94);
+  display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(12,10,8,.2);
+}
+.cart-modal.open{transform:translateX(0)}
+.cart-overlay{position:fixed;inset:0;background:rgba(12,10,8,.5);z-index:590;opacity:0;pointer-events:none;transition:opacity .45s}
+.cart-overlay.open{opacity:1;pointer-events:auto}
+.cart-header{
+  padding:2rem 2rem 1.5rem;
+  border-bottom:1px solid var(--gris-light);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300}
+.cart-close{background:none;border:none;font-size:1.2rem;cursor:none;color:var(--gris);transition:color .2s}
+.cart-close:hover{color:var(--noir)}
+.cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+.cart-item{display:grid;grid-template-columns:70px 1fr;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--gris-light)}
+.cart-item-img{width:70px;height:90px;object-fit:cover;background:#f0ebe3}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;margin-bottom:.25rem}
+.cart-item-cat{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:.5rem}
+.cart-item-price{font-size:.88rem;font-weight:300;color:var(--noir)}
+.cart-item-remove{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);background:none;border:none;cursor:none;padding:0;transition:color .2s}
+.cart-item-remove:hover{color:var(--or)}
+.cart-footer{
+  padding:1.5rem 2rem 2.5rem;border-top:1px solid var(--gris-light);
+}
+.cart-subtotal{display:flex;justify-content:space-between;margin-bottom:1.2rem}
+.cart-subtotal-label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gris)}
+.cart-subtotal-val{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300}
+.btn-checkout{
+  width:100%;background:var(--or);color:var(--blanc);
+  border:none;padding:1.1rem;font-family:'Jost',sans-serif;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;cursor:none;
+  transition:background .3s;
+}
+.btn-checkout:hover{background:var(--noir)}
+
+/* Notification toast */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--noir);color:var(--blanc);
+  padding:.9rem 2rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;
+  z-index:700;transition:transform .4s cubic-bezier(.25,.46,.45,.94),opacity .4s;
+  opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:.8rem;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:1200px){
+  .feat-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media(max-width:900px){
+  nav{padding:1.2rem 2rem}
+  nav.scrolled{padding:1rem 2rem}
+  .nav-center{display:none}
+  .hamburger{display:flex}
+  .hero{grid-template-columns:1fr}
+  .hero-left{height:50vw;max-height:380px}
+  .hero-right{padding:4rem 2rem}
+  .coll-grid{grid-template-columns:1fr 1fr}
+  .coll-card:first-child{grid-row:auto}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .shop-layout{grid-template-columns:1fr}
+  .shop-sidebar{border-right:none;border-bottom:1px solid var(--gris-light)}
+  .shop-grid-products{grid-template-columns:1fr 1fr}
+  .detail-layout{grid-template-columns:1fr}
+  .about-story{grid-template-columns:1fr;padding:4rem 2rem}
+  .values-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .home-story{grid-template-columns:1fr}
+  .story-content{padding:4rem 2rem}
+  .testi-grid{grid-template-columns:1fr}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .home-collections{padding:5rem 2rem}
+  .home-featured{padding:0 2rem 5rem}
+  .home-testi{padding:5rem 2rem}
+  .home-insta{padding:0 2rem 5rem}
+  .banner-content{padding:0 2rem}
+  .about-team{padding:5rem 2rem}
+  .about-values{padding:5rem 2rem}
+  .contact-left{padding:4rem 2rem}
+  .contact-right{padding:4rem 2rem}
+  footer{padding:4rem 2rem 2rem}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .cart-modal{width:100%}
+  .detail-gallery .detail-main-img{min-height:380px}
+}
+@media(max-width:600px){
+  .home-collections{padding:4rem 1.5rem}
+  .home-featured{padding:0 1.5rem 4rem}
+  .section{padding:4rem 1.5rem}
+  .coll-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .shop-hero{height:40vh;padding:2.5rem 1.5rem}
+  .shop-main{padding:2rem 1.5rem}
+  .shop-grid-products{grid-template-columns:1fr}
+  .values-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .insta-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .hero-cta{flex-direction:column;align-items:flex-start}
+  nav{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">LUM<span>IÈ</span>RE</a>
+  <ul class="nav-center">
+    <li><a href="#" onclick="showPage('home')" class="active-link" id="nav-home">Accueil</a></li>
+    <li><a href="#" onclick="showPage('shop')" id="nav-shop">Boutique</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">Notre Histoire</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showPage('shop')">🔍</button>
+    <button class="nav-btn" onclick="toggleCart()" style="position:relative">
+      🛒<span class="cart-count" id="cartCount">2</span>
+    </button>
+    <button class="nav-btn hamburger" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- CART MODAL -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-header">
+    <span class="cart-title">Votre Panier</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items">
+    <div class="cart-item">
+      <img class="cart-item-img" src="https://images.unsplash.com/photo-1602810316693-3667c854239a?w=150&q=80" alt="Bracelet"/>
+      <div>
+        <div class="cart-item-cat">Bijoux</div>
+        <div class="cart-item-name">Bracelet Doré Élégance</div>
+        <div class="cart-item-price">32 000 FCFA</div>
+        <button class="cart-item-remove" onclick="removeCartItem(this)">Retirer</button>
+      </div>
+    </div>
+    <div class="cart-item">
+      <img class="cart-item-img" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=150&q=80" alt="Parfum"/>
+      <div>
+        <div class="cart-item-cat">Bien-être</div>
+        <div class="cart-item-name">Eau de Parfum Signature</div>
+        <div class="cart-item-price">48 500 FCFA</div>
+        <button class="cart-item-remove" onclick="removeCartItem(this)">Retirer</button>
+      </div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Sous-total</span>
+      <span class="cart-subtotal-val" id="cartTotal">80 500 FCFA</span>
+    </div>
+    <button class="btn-checkout">Commander maintenant →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Ajouté au panier</div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=90" alt="Collection Luxe"/>
+      <div class="hero-left-overlay"></div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=800&q=80" alt="Texture"/>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Collection Printemps 2026</div>
+        <h1 class="hero-h1">L'art de vivre<br><em>avec élégance</em></h1>
+        <p class="hero-sub">Une sélection raffinée de produits d'exception, pensés pour sublimer chaque instant de votre quotidien.</p>
+        <div class="hero-cta">
+          <a class="btn-gold" href="#" onclick="showPage('shop')">Découvrir →</a>
+          <a class="btn-ghost" href="#" onclick="showPage('about')">Notre histoire</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Défiler</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>Livraison Express 48h</span><span class="dot">✦</span>
+      <span>Paiement Sécurisé</span><span class="dot">✦</span>
+      <span>Retours Gratuits</span><span class="dot">✦</span>
+      <span>Produits Authentiques</span><span class="dot">✦</span>
+      <span>Service Premium</span><span class="dot">✦</span>
+      <span>Livraison Express 48h</span><span class="dot">✦</span>
+      <span>Paiement Sécurisé</span><span class="dot">✦</span>
+      <span>Retours Gratuits</span><span class="dot">✦</span>
+      <span>Produits Authentiques</span><span class="dot">✦</span>
+      <span>Service Premium</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section class="home-collections">
+    <div class="section-label">Univers</div>
+    <h2 class="section-h2">Nos <em>collections</em><br>signature</h2>
+    <div class="coll-grid">
+      <div class="coll-card" onclick="showPage('shop')">
+        <div class="coll-img">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=90" alt="Mode"/>
+          <div class="coll-overlay"></div>
+        </div>
+        <div class="coll-info">
+          <div class="coll-name">Haute Couture</div>
+          <div class="coll-count">332 pièces</div>
+          <div class="coll-btn">Explorer →</div>
+        </div>
+      </div>
+      <div class="coll-card" onclick="showPage('shop')">
+        <div class="coll-img">
+          <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700&q=90" alt="Bijoux"/>
+          <div class="coll-overlay"></div>
+        </div>
+        <div class="coll-info">
+          <div class="coll-name">Bijouterie Fine</div>
+          <div class="coll-count">97 pièces</div>
+          <div class="coll-btn">Explorer →</div>
+        </div>
+      </div>
+      <div class="coll-card" onclick="showPage('shop')">
+        <div class="coll-img">
+          <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=700&q=90" alt="Bien-être"/>
+          <div class="coll-overlay"></div>
+        </div>
+        <div class="coll-info">
+          <div class="coll-name">Art de Vivre</div>
+          <div class="coll-count">176 pièces</div>
+          <div class="coll-btn">Explorer →</div>
+        </div>
+      </div>
+      <div class="coll-card" onclick="showPage('shop')">
+        <div class="coll-img">
+          <img src="https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=700&q=90" alt="Maison"/>
+          <div class="coll-overlay"></div>
+        </div>
+        <div class="coll-info">
+          <div class="coll-name">Maison & Déco</div>
+          <div class="coll-count">243 pièces</div>
+          <div class="coll-btn">Explorer →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="home-featured">
+    <div class="feat-header">
+      <div>
+        <div class="section-label">Sélection</div>
+        <h2 class="section-h2" style="margin-bottom:0">Coups de <em>cœur</em></h2>
+      </div>
+      <a href="#" onclick="showPage('shop')" style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or);text-decoration:none;display:flex;align-items:center;gap:.5rem;white-space:nowrap">Tout voir →</a>
+    </div>
+    <div class="feat-grid" id="homeProducts"></div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="home-banner">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=90" alt="Promo"/>
+    <div class="banner-content">
+      <div class="banner-eyebrow">✦ Offre exclusive — Printemps 2026</div>
+      <h2 class="banner-h2">−30% sur notre<br>collection <em>Éclat</em></h2>
+      <p class="banner-sub">Une occasion unique de s'offrir le luxe à prix privilégié. Offre valable jusqu'au 31 mai 2026, dans la limite des stocks disponibles.</p>
+      <a class="btn-gold" href="#" onclick="showPage('shop')">Profiter de l'offre →</a>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <div class="home-story">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=900&q=90" alt="Atelier"/>
+    </div>
+    <div class="story-content">
+      <div class="section-label" style="color:var(--or)">Notre ADN</div>
+      <h2 class="story-h2">L'excellence<br><em>au quotidien</em></h2>
+      <p class="story-text">Fondée en 2010, LUMIÈRE est née d'une passion profonde pour l'artisanat d'exception et les matières nobles. Chaque produit est sélectionné avec la plus grande rigueur pour vous garantir une expérience sans compromis.</p>
+      <a class="btn-gold" href="#" onclick="showPage('about')">Découvrir notre histoire →</a>
+      <div class="story-stats">
+        <div><span class="story-stat-num">15</span><div class="story-stat-label">Années d'expérience</div></div>
+        <div><span class="story-stat-num">12K</span><div class="story-stat-label">Clients satisfaits</div></div>
+        <div><span class="story-stat-num">48</span><div class="story-stat-label">Marques partenaires</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="home-testi">
+    <div class="section-label" style="justify-content:center">Avis clients</div>
+    <h2 class="section-h2" style="margin-bottom:0">Ils nous font <em>confiance</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Une expérience d'achat absolument remarquable. La qualité des produits est à la hauteur de leur réputation, et le service client est d'une réactivité exemplaire.</p>
+        <div class="testi-author">Aminata K. — Abidjan</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Je commande régulièrement sur LUMIÈRE depuis trois ans. La sélection est impeccable et chaque colis est emballé avec un soin particulier. Une vraie maison de luxe.</p>
+        <div class="testi-author">Christelle M. — Cotonou</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Le bracelet que j'ai commandé est d'une beauté rare. La livraison a été rapide et le bijou était emballé dans un écrin magnifique. Je recommande vivement.</p>
+        <div class="testi-author">Sophie D. — Dakar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="home-insta">
+    <div class="section-label">Suivez-nous</div>
+    <h2 class="section-h2" style="margin-bottom:.5rem">@lumiere.boutique</h2>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1602810316693-3667c854239a?w=300&q=80" alt=""/><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80" alt=""/><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=300&q=80" alt=""/><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&q=80" alt=""/><div class="insta-overlay">📷</div></div>
+      <div class="insta-item"><img src="https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=300&q=80" alt=""/><div class="insta-overlay">📷</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="#">LUM<span>IÈ</span>RE</a>
+        <p>Maison de luxe dédiée à l'art de vivre avec élégance. Des produits soigneusement sélectionnés pour sublimer votre quotidien.</p>
+        <div class="footer-socials">
+          <a class="f-social">📷</a>
+          <a class="f-social">👥</a>
+          <a class="f-social">🐦</a>
+          <a class="f-social">📌</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Collections</h5>
+        <ul>
+          <li><a href="#">Nouveautés</a></li>
+          <li><a href="#">Bijouterie Fine</a></li>
+          <li><a href="#">Haute Couture</a></li>
+          <li><a href="#">Art de Vivre</a></li>
+          <li><a href="#">Promotions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Service</h5>
+        <ul>
+          <li><a href="#">Mon compte</a></li>
+          <li><a href="#">Suivi de commande</a></li>
+          <li><a href="#">Retours & échanges</a></li>
+          <li><a href="#">Guide des tailles</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Informations</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">Notre histoire</a></li>
+          <li><a href="#">Conditions de vente</a></li>
+          <li><a href="#">Politique de confidentialité</a></li>
+          <li><a href="#" onclick="showPage('contact')">Nous contacter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUMIÈRE. Tous droits réservés.</span>
+      <div class="footer-payments">
+        <span class="pay-badge">VISA</span>
+        <span class="pay-badge">MASTERCARD</span>
+        <span class="pay-badge">ORANGE MONEY</span>
+        <span class="pay-badge">MTN</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     SHOP PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-hero">
+    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1600&q=90" alt="Boutique"/>
+    <div class="shop-hero-content">
+      <div class="breadcrumb">Accueil <span>/ Boutique</span></div>
+      <h1>Notre <em>boutique</em></h1>
+    </div>
+  </div>
+  <div class="shop-layout">
+    <!-- Sidebar -->
+    <aside class="shop-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Catégories</div>
+        <ul class="sidebar-cats">
+          <li><a href="#" class="active" onclick="filterShop(this,'tous')">Tous les produits <span class="count">124</span></a></li>
+          <li><a href="#" onclick="filterShop(this,'mode')">Haute Couture <span class="count">42</span></a></li>
+          <li><a href="#" onclick="filterShop(this,'bijoux')">Bijouterie Fine <span class="count">28</span></a></li>
+          <li><a href="#" onclick="filterShop(this,'bienetre')">Art de Vivre <span class="count">31</span></a></li>
+          <li><a href="#" onclick="filterShop(this,'maison')">Maison & Déco <span class="count">23</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Prix (FCFA)</div>
+        <div class="price-range"><span>0</span><span id="priceVal">200 000</span></div>
+        <input type="range" min="0" max="200000" value="200000" step="5000" oninput="document.getElementById('priceVal').textContent=Number(this.value).toLocaleString()"/>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Couleur</div>
+        <div class="color-filters">
+          <div class="color-dot" style="background:#1a1410" title="Noir"></div>
+          <div class="color-dot" style="background:#b8964a" title="Or" onclick="this.classList.toggle('active')"></div>
+          <div class="color-dot" style="background:#f0e6cc" title="Crème" onclick="this.classList.toggle('active')"></div>
+          <div class="color-dot" style="background:#8a6a50" title="Caramel" onclick="this.classList.toggle('active')"></div>
+          <div class="color-dot" style="background:#e8d5c4" title="Rose nude" onclick="this.classList.toggle('active')"></div>
+          <div class="color-dot" style="background:#2c3e50" title="Marine" onclick="this.classList.toggle('active')"></div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Taille</div>
+        <div class="size-filters">
+          <button class="size-btn" onclick="this.classList.toggle('active')">XS</button>
+          <button class="size-btn" onclick="this.classList.toggle('active')">S</button>
+          <button class="size-btn active" onclick="this.classList.toggle('active')">M</button>
+          <button class="size-btn" onclick="this.classList.toggle('active')">L</button>
+          <button class="size-btn" onclick="this.classList.toggle('active')">XL</button>
+        </div>
+      </div>
+    </aside>
+    <!-- Products -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <span class="shop-count" id="shopCount">124 produits</span>
+        <div class="shop-sort">
+          <select onchange="void(0)">
+            <option>Pertinence</option>
+            <option>Prix croissant</option>
+            <option>Prix décroissant</option>
+            <option>Nouveautés</option>
+            <option>Mieux notés</option>
+          </select>
+        </div>
+      </div>
+      <div class="shop-grid-products" id="shopProducts"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-brand-logo" href="#" onclick="showPage('home')">LUM<span>IÈ</span>RE</a>
+        <p>Maison de luxe dédiée à l'art de vivre avec élégance.</p>
+        <div class="footer-socials"><a class="f-social">📷</a><a class="f-social">👥</a><a class="f-social">🐦</a></div>
+      </div>
+      <div class="footer-col"><h5>Collections</h5><ul><li><a href="#">Nouveautés</a></li><li><a href="#">Bijouterie</a></li><li><a href="#">Couture</a></li></ul></div>
+      <div class="footer-col"><h5>Service</h5><ul><li><a href="#">Mon compte</a></li><li><a href="#">Suivi commande</a></li><li><a href="#">Retours</a></li></ul></div>
+      <div class="footer-col"><h5>Info</h5><ul><li><a href="#" onclick="showPage('about')">Notre histoire</a></li><li><a href="#">CGV</a></li><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 LUMIÈRE.</span><div class="footer-payments"><span class="pay-badge">VISA</span><span class="pay-badge">MASTERCARD</span><span class="pay-badge">ORANGE MONEY</span></div></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PRODUCT DETAIL PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-detail">
+  <div class="detail-layout">
+    <div class="detail-gallery">
+      <img class="detail-main-img" id="detailMainImg" src="" alt="Produit"/>
+      <div class="detail-thumbs" id="detailThumbs"></div>
+    </div>
+    <div class="detail-info">
+      <div class="detail-cat" id="detailCat"></div>
+      <h1 class="detail-h1" id="detailName"></h1>
+      <div class="detail-rating">
+        <div style="display:flex;gap:2px;color:var(--or)">★★★★★</div>
+        <span class="detail-reviews">128 avis</span>
+      </div>
+      <div class="detail-price-row">
+        <span class="detail-price" id="detailPrice"></span>
+        <span class="detail-price-old" id="detailOld"></span>
+      </div>
+      <div class="detail-savings" id="detailSavings"></div>
+      <p class="detail-desc" id="detailDesc"></p>
+      <div class="detail-option-label">Couleur</div>
+      <div class="detail-colors">
+        <div class="color-dot active" style="background:#1a1410"></div>
+        <div class="color-dot" style="background:#8a6a50" onclick="this.parentElement.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></div>
+        <div class="color-dot" style="background:#f0e6cc" onclick="this.parentElement.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('active'));this.classList.add('active')"></div>
+      </div>
+      <div class="detail-option-label">Taille</div>
+      <div class="detail-sizes">
+        <button class="detail-size-btn" onclick="selectSize(this)">XS</button>
+        <button class="detail-size-btn active" onclick="selectSize(this)">S</button>
+        <button class="detail-size-btn" onclick="selectSize(this)">M</button>
+        <button class="detail-size-btn" onclick="selectSize(this)">L</button>
+        <button class="detail-size-btn" onclick="selectSize(this)">XL</button>
+      </div>
+      <div class="detail-qty">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <input class="qty-val" id="qtyVal" type="text" value="1" readonly/>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <div class="detail-cta">
+        <button class="btn-add-cart" onclick="addToCartDetail()">Ajouter au panier →</button>
+        <button class="btn-wish-d">♡</button>
+      </div>
+      <ul class="detail-features">
+        <li>Matière premium certifiée</li>
+        <li>Fabrication artisanale française</li>
+        <li>Livraison sous 48h en express</li>
+        <li>Retour gratuit sous 30 jours</li>
+        <li>Emballage cadeau offert</li>
+      </ul>
+      <div class="detail-shipping">
+        <div class="ship-item"><span class="ship-icon">🚚</span><div class="ship-text">Livraison<br>Express</div></div>
+        <div class="ship-item"><span class="ship-icon">↩️</span><div class="ship-text">Retour<br>Gratuit</div></div>
+        <div class="ship-item"><span class="ship-icon">🔒</span><div class="ship-text">Paiement<br>Sécurisé</div></div>
+      </div>
+    </div>
+  </div>
+  <footer style="background:var(--noir);color:rgba(250,248,245,.6);padding:2rem 4rem">
+    <div class="footer-bottom"><span>© 2026 LUMIÈRE.</span><a href="#" onclick="showPage('shop')" style="color:var(--or);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none">← Retour boutique</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=90" alt="About"/>
+    <div class="about-hero-content">
+      <h1>L'histoire de<br><em>LUMIÈRE</em></h1>
+      <p>Depuis 2010, nous cultivons l'excellence et la passion du beau pour offrir à nos clients une expérience de luxe sans pareille.</p>
+    </div>
+  </div>
+  <div class="about-story">
+    <div>
+      <div class="section-label">Notre origine</div>
+      <h2 class="section-h2">Une maison née<br><em>de la passion</em></h2>
+      <p class="about-p">LUMIÈRE est née de la rencontre entre deux passionnés de mode et d'artisanat : Isabelle Fontaine et Marc Tessier. Unis par une vision commune — démocratiser l'accès au luxe authentique — ils ont fondé la maison en 2010 depuis Paris.</p>
+      <p class="about-p">Aujourd'hui, LUMIÈRE rayonne à travers l'Afrique francophone, proposant une sélection minutieuse de produits d'exception issus des meilleures maisons artisanales européennes et africaines.</p>
+      <a class="btn-gold" href="#" onclick="showPage('contact')" style="margin-top:1rem">Nous contacter →</a>
+    </div>
+    <div class="about-story-img">
+      <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=900&q=90" alt="Atelier"/>
+      <div class="about-story-img-badge">
+        <span class="about-badge-num">15</span>
+        <span class="about-badge-text">Années d'excellence</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-values">
+    <div class="section-label" style="justify-content:center;color:var(--or)">Nos engagements</div>
+    <h2 class="section-h2" style="color:var(--blanc);margin-bottom:0">Ce qui nous <em>définit</em></h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-icon">✦</span>
+        <div class="value-name">Excellence</div>
+        <p class="value-text">Chaque produit est sélectionné selon des critères de qualité stricts. Nous ne proposons que ce que nous porterions nous-mêmes.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🌿</span>
+        <div class="value-name">Authenticité</div>
+        <p class="value-text">Nous collaborons exclusivement avec des artisans qui respectent les traditions et les savoir-faire ancestraux.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">💎</span>
+        <div class="value-name">Exclusivité</div>
+        <p class="value-text">Des pièces en édition limitée, introuvables ailleurs, pour une garde-robe véritablement unique et personnelle.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-icon">🤝</span>
+        <div class="value-name">Proximité</div>
+        <p class="value-text">Un service client dédié, attentif et personnalisé pour vous accompagner dans chacune de vos décisions d'achat.</p>
+      </div>
+    </div>
+  </div>
+  <div class="about-team">
+    <div class="section-label" style="justify-content:center">L'équipe</div>
+    <h2 class="section-h2">Des <em>experts</em> à votre service</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80" alt="Isabelle"/>
+        <div class="team-name">Isabelle Fontaine</div>
+        <div class="team-role">Co-fondatrice & Directrice Artistique</div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt="Marc"/>
+        <div class="team-name">Marc Tessier</div>
+        <div class="team-role">Co-fondateur & Directeur Général</div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Aïcha"/>
+        <div class="team-name">Aïcha Diallo</div>
+        <div class="team-role">Responsable Afrique de l'Ouest</div>
+      </div>
+    </div>
+  </div>
+  <footer style="background:var(--noir);color:rgba(250,248,245,.6);padding:2rem 4rem">
+    <div class="footer-bottom"><span>© 2026 LUMIÈRE.</span><div class="footer-payments"><span class="pay-badge">VISA</span><span class="pay-badge">MASTERCARD</span><span class="pay-badge">ORANGE MONEY</span></div></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div class="section-label" style="color:var(--or)">Parlons-nous</div>
+      <h1>Nous sommes<br><em>à votre écoute</em></h1>
+      <p>Notre équipe de conseillers est disponible du lundi au samedi, de 8h à 20h, pour répondre à toutes vos questions.</p>
+      <div class="contact-info-items">
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Adresse</div>
+            <div class="contact-info-value">12 Rue du Commerce, Cotonou, Bénin</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-info-label">Téléphone</div>
+            <div class="contact-info-value">+229 97 00 00 00</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">bonjour@lumiere-boutique.com</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-info-label">Horaires</div>
+            <div class="contact-info-value">Lun – Sam : 8h00 – 20h00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="section-label">Formulaire de contact</div>
+      <h2 class="section-h2" style="margin-bottom:2rem">Envoyez-nous<br><em>un message</em></h2>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom"/>
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select>
+            <option>Commande & Livraison</option>
+            <option>Retour & Échange</option>
+            <option>Produit & Stock</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Votre message..."></textarea>
+        </div>
+        <button class="btn-gold" onclick="sendContact(this)">Envoyer le message →</button>
+      </div>
+    </div>
+  </div>
+  <footer style="background:var(--noir);color:rgba(250,248,245,.6);padding:2rem 4rem">
+    <div class="footer-bottom"><span>© 2026 LUMIÈRE.</span><div class="footer-payments"><span class="pay-badge">VISA</span><span class="pay-badge">MASTERCARD</span><span class="pay-badge">ORANGE MONEY</span></div></div>
+  </footer>
+</div>
+
+<script>
+/* ── DATA ── */
+const products = [
+  {id:1,cat:'bijoux',catLabel:'Bijouterie Fine',name:'Bracelet Doré Élégance',price:'32 000',old:null,badge:'new',badgeLabel:'Nouveau',img:'https://images.unsplash.com/photo-1602810316693-3667c854239a?w=600&q=90',desc:'Un bracelet d\'exception en or 18 carats, façonné à la main par nos artisans parisiens. Chaque pièce est unique.',imgs:['https://images.unsplash.com/photo-1602810316693-3667c854239a?w=600&q=90','https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=90']},
+  {id:2,cat:'bienetre',catLabel:'Art de Vivre',name:'Eau de Parfum Signature',price:'48 500',old:'65 000',badge:'sale',badgeLabel:'−25%',img:'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=90',desc:'Un sillage envoûtant aux notes de jasmin, bois de santal et musc blanc. Flacon en cristal taillé à la main.',imgs:['https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=90','https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=90']},
+  {id:3,cat:'mode',catLabel:'Haute Couture',name:'Robe Soie Brodée',price:'89 000',old:null,badge:'',badgeLabel:'',img:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=90',desc:'Robe en soie pure, brodée à la main selon les traditions de la haute couture. Coupe fluide et élégante.',imgs:['https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=90','https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=90']},
+  {id:4,cat:'maison',catLabel:'Maison & Déco',name:'Bougie Cire de Soja',price:'18 500',old:null,badge:'new',badgeLabel:'Nouveau',img:'https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=600&q=90',desc:'Bougie artisanale en cire de soja naturelle, parfumée aux fleurs de tiaré et à la vanille bourbon.',imgs:['https://images.unsplash.com/photo-1600189261867-30e5ffe7b8da?w=600&q=90']},
+  {id:5,cat:'bijoux',catLabel:'Bijouterie Fine',name:'Collier Perles d\'Orient',price:'56 000',old:'72 000',badge:'sale',badgeLabel:'−22%',img:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=90',desc:'Collier en perles de culture, monté sur fil de soie avec fermoir en or blanc 18 carats.',imgs:['https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=90','https://images.unsplash.com/photo-1602810316693-3667c854239a?w=600&q=90']},
+  {id:6,cat:'mode',catLabel:'Haute Couture',name:'Veste Cachemire Luxe',price:'124 000',old:null,badge:'',badgeLabel:'',img:'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=90',desc:'Veste en cachemire d\'Écosse, coupe structurée, doublée de soie. Le summum du raffinement vestimentaire.',imgs:['https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=90','https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=90']},
+  {id:7,cat:'bienetre',catLabel:'Art de Vivre',name:'Huile Précieuse Argan',price:'22 000',old:null,badge:'new',badgeLabel:'Nouveau',img:'https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=90',desc:'Huile d\'argan pure, issue de la coopérative féminine de Tiznit. Pression à froid, non raffinée.',imgs:['https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&q=90']},
+  {id:8,cat:'maison',catLabel:'Maison & Déco',name:'Vase Cristal Taillé',price:'78 000',old:'98 000',badge:'sale',badgeLabel:'−20%',img:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=90',desc:'Vase en cristal bohémien taillé à la main selon des techniques centenaires. Pièce de collection.',imgs:['https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=90']},
+  {id:9,cat:'mode',catLabel:'Haute Couture',name:'Sac à Main Cuir Pleine Fleur',price:'145 000',old:null,badge:'',badgeLabel:'',img:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=90',desc:'Sac structuré en cuir de veau pleine fleur, coutures sellier au fil de lin. Fabriqué en Toscane.',imgs:['https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=90']},
+];
+
+/* ── RENDER PRODUCTS ── */
+function renderProduct(p, click=true) {
+  return `<div class="feat-card" ${click?`onclick="openDetail(${p.id})"`:''}">
+    <div class="feat-img">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${p.badge?`<span class="feat-badge ${p.badge==='sale'?'badge-sale':'badge-new'}">${p.badgeLabel}</span>`:''}
+      <div class="feat-actions">
+        <button class="feat-action-btn" onclick="event.stopPropagation();addCart('${p.name}')">+ Panier</button>
+      </div>
+      <button class="feat-wish" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    </div>
+    <div class="feat-category">${p.catLabel}</div>
+    <div class="feat-name">${p.name}</div>
+    <div class="feat-stars">${'<span class="star-g">★</span>'.repeat(5)}</div>
+    <div class="feat-price">
+      <span class="price-main">${p.price} FCFA</span>
+      ${p.old?`<span class="price-old-s">${p.old} FCFA</span>`:''}
+    </div>
+  </div>`;
+}
+
+function renderShopProduct(p) {
+  return `<div class="prod-card" onclick="openDetail(${p.id})">
+    <div class="prod-img-wrap">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"/>
+      ${p.badge?`<span class="prod-badge-s ${p.badge==='sale'?'badge-sale':'badge-new'}">${p.badgeLabel}</span>`:''}
+      <div class="prod-overlay">
+        <button class="prod-overlay-btn" onclick="event.stopPropagation();addCart('${p.name}')">+ Ajouter au panier</button>
+        <button class="prod-overlay-btn" onclick="event.stopPropagation();openDetail(${p.id})">Voir le produit</button>
+      </div>
+      <button class="prod-wish-s" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    </div>
+    <div class="prod-info-cat">${p.catLabel}</div>
+    <div class="prod-info-name">${p.name}</div>
+    <div class="prod-info-stars">${'<span class="star-g" style="color:var(--or);font-size:.72rem">★</span>'.repeat(5)}</div>
+    <div class="prod-info-price">
+      <span class="price-main">${p.price} FCFA</span>
+      ${p.old?`<span class="price-old-s">${p.old} FCFA</span>`:''}
+    </div>
+  </div>`;
+}
+
+document.getElementById('homeProducts').innerHTML = products.slice(0,4).map(renderProduct).join('');
+document.getElementById('shopProducts').innerHTML = products.map(renderShopProduct).join('');
+
+/* ── NAVIGATION ── */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-center a').forEach(a=>a.classList.remove('active-link'));
+  const navEl = document.getElementById('nav-'+name);
+  if(navEl) navEl.classList.add('active-link');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // update nav style
+  const nav = document.getElementById('navbar');
+  if(name==='home'){nav.classList.remove('scrolled')}
+  else{nav.classList.add('scrolled')}
+  return false;
+}
+
+/* ── DETAIL PAGE ── */
+function openDetail(id) {
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('detailMainImg').src = p.img;
+  document.getElementById('detailCat').textContent = p.catLabel;
+  document.getElementById('detailName').textContent = p.name;
+  document.getElementById('detailPrice').textContent = p.price+' FCFA';
+  document.getElementById('detailOld').textContent = p.old ? p.old+' FCFA' : '';
+  document.getElementById('detailSavings').textContent = p.old ? '✦ Vous économisez '+(parseInt(p.old.replace(/\s/g,''))-parseInt(p.price.replace(/\s/g,''))).toLocaleString()+' FCFA' : '';
+  document.getElementById('detailDesc').textContent = p.desc;
+  const thumbs = document.getElementById('detailThumbs');
+  thumbs.innerHTML = (p.imgs||[p.img]).map((img,i)=>`<div class="thumb ${i===0?'active':''}" onclick="switchImg('${img}',this)"><img src="${img}" alt=""/></div>`).join('');
+  document.getElementById('qtyVal').value=1;
+  showPage('detail');
+}
+
+function switchImg(src, el) {
+  document.getElementById('detailMainImg').src=src;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectSize(btn){
+  document.querySelectorAll('.detail-size-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function changeQty(d){
+  const el=document.getElementById('qtyVal');
+  el.value=Math.max(1,parseInt(el.value)+d);
+}
+
+/* ── CART ── */
+let cartN = 2;
+function toggleCart(){
+  document.getElementById('cartModal').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+function addCart(name){
+  cartN++;
+  document.getElementById('cartCount').textContent=cartN;
+  showToast('✦  '+name+' ajouté au panier');
+}
+function addToCartDetail(){
+  cartN++;
+  document.getElementById('cartCount').textContent=cartN;
+  const name=document.getElementById('detailName').textContent;
+  showToast('✦  '+name+' ajouté au panier');
+}
+function removeCartItem(btn){
+  cartN=Math.max(0,cartN-1);
+  document.getElementById('cartCount').textContent=cartN;
+  btn.closest('.cart-item').remove();
+}
+
+/* ── FILTER SHOP ── */
+function filterShop(el, cat){
+  document.querySelectorAll('.sidebar-cats a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat==='tous' ? products : products.filter(p=>p.cat===cat);
+  document.getElementById('shopProducts').innerHTML = filtered.map(renderShopProduct).join('');
+  document.getElementById('shopCount').textContent = filtered.length+' produits';
+  return false;
+}
+
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ── CONTACT ── */
+function sendContact(btn){
+  btn.textContent='✓ Message envoyé !';
+  btn.style.background='#5a8a60';
+  setTimeout(()=>{btn.textContent='Envoyer le message →';btn.style.background='';},3000);
+}
+
+/* ── SCROLL NAV ── */
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  const activePage=document.querySelector('.page.active');
+  if(activePage && activePage.id==='page-home'){
+    if(window.scrollY>60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  } else { nav.classList.add('scrolled'); }
+});
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+</script>
+</body>
+</html>
